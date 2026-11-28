@@ -3,8 +3,7 @@
     API_KEY = prompt('Enter your Gemini API Key:');
     if (API_KEY) localStorage.setItem('jarvis_key', API_KEY);
 }
-c
-onst MODELS = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-flash-latest"]; // ===== 2. MEMORY SYSTEM
+const MODELS = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-flash-latest"]; // ===== 2. MEMORY SYSTEM
 ===
 ==
 let MEMORY = JSON.parse(localStorage.getItem('jarvis_memory') || '[]');
@@ -22,9 +21,9 @@ ElementById('clear-btn');
 const camBtn = document.getElementById('cam-btn');
 const imgInput = document.getElementB
 yId('img-input');
-MEMORY.forEach(m => add((m.role === 'user' ? 'YOU: ' : 'J.A.R.V.I.S: ') + m.text, m.role === 'user' ? 'us
-        er ':'
-        ai ')); // ===== 3. GEMINI BRAIN (MEMORY INTEGRATED) ===== async function callGemini(p){ const contents =
+MEMORY.forEach(m => add((m.role === 'user' ? 'YOU: ' : 'J.A.R.V.I.S: ') + m.text, m.role === 'user' ? 'user ':'
+        ai ')); 
+// ===== 3. GEMINI BRAIN (MEMORY INTEGRATED) ===== async function callGemini(p){ const contents =
         MEMORY.slice(-12).map(m => ({
             role: m.role,
             parts: [{
@@ -54,8 +53,7 @@ MEMORY.forEach(m => add((m.role === 'user' ? 'YOU: ' : 'J.A.R.V.I.S: ') + m.text
                 lastErr = e;
             }
         }
-        throw las
-        tErr;
+        throw lastErr;
     }
     async function askGemini(p) {
         add('J.A.R.V.I.S: Thinking...', 'ai');
@@ -136,7 +134,8 @@ MEMORY.forEach(m => add((m.role === 'user' ? 'YOU: ' : 'J.A.R.V.I.S: ') + m.text
         }
     }
     cha t.lastChild.innerText = 'J.A.R.V.I.S: ERROR - ' + lastErr.message;
-} // ===== 5. VOICE & UTILS ===== const SR=wind
+} 
+// ===== 5. VOICE & UTILS ===== const SR=wind
 ow.SpeechRecognition || window.webkitSpeechRecognition;
 if (SR && micBtn) {
     const rec = new SR();
@@ -186,9 +185,10 @@ if (clearBtn) {
             saveMemory();
             chat.innerHTML = '';
             add('SYSTEM: Memory cleare
-                d.
-                ','
-                ai '); }; } function add(t,w){const d=document.createElement('
+                d. ',' ai ');
+                };
+}
+function add(t,w){const d=document.createElement('
                 div ');d.className='
                 msg '+w;d.innerText=t;cha
                 t.appendChild(d); chat.scrollTop = chat.scrollHeight;
